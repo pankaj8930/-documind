@@ -1,0 +1,11 @@
+# Dependencies: recreated by `npm install`
+node_modules/
+
+# Secrets: never commit real keys. .env.example is the safe version to share.
+.env
+.env.*
+!.env.example
+
+# Build output and logs
+dist/
+*.log
