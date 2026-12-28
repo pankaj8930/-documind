@@ -1,6 +1,8 @@
 import express from 'express';
 import healthRouter from './routes/health.js';
 import documentsRouter from './routes/documents.js';
+import searchRouter from './routes/search.js';
+import askRouter from './routes/ask.js';
 
 const app = express();
 
@@ -8,6 +10,8 @@ app.use(express.json());
 
 app.use('/api/health', healthRouter);
 app.use('/api/documents', documentsRouter);
+app.use('/api/search', searchRouter);
+app.use('/api/ask', askRouter);
 
 // Express runs handlers in order, so a request only reaches this one
 // if no route above matched it.

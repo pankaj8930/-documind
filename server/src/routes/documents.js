@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import uploadPdf from '../middleware/upload.js';
 import { extractPages } from '../services/pdf.js';
+import { ingestDocument } from '../services/ingest.js';
 import httpError from '../utils/httpError.js';
 
 const router = Router();
@@ -14,7 +15,8 @@ router.post('/', uploadPdf, async (req, res) => {
 
   const pages = await extractPages(req.file.buffer);
 
-  res.json({ fileName: req.file.originalname, pageCount: pages.length, pages });
+  const result = await ingestDocument(req.file.originalname, pages);
+  res.status(201).json(result);
 });
 
 export default router;
