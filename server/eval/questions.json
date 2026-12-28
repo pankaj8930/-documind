@@ -1,0 +1,32 @@
+{
+  "fileName": "kebo110.pdf",
+  "answerable": [
+    { "question": "In how many hours do human cells in culture divide?", "pages": [2] },
+    { "question": "What happens to the amount of DNA during S phase?", "pages": [2] },
+    { "question": "Which cells stop dividing and enter an inactive stage?", "pages": [3] },
+    { "question": "Male honey bee ke haploid cells kaise divide hote hain?", "pages": [3] },
+    { "question": "When do chromosomes start condensing in mitosis?", "pages": [3, 10] },
+    { "question": "In which stage is the shape of chromosomes easiest to study?", "pages": [4] },
+    { "question": "What are kinetochores?", "pages": [4] },
+    { "question": "What happens to the centromeres during anaphase?", "pages": [4, 5, 10] },
+    { "question": "When does the nuclear envelope form again around the chromosomes at each pole?", "pages": [5, 10] },
+    { "question": "What is a syncytium? Give an example.", "pages": [5] },
+    { "question": "Plant cell mein do cells ke beech nayi wall kaise banti hai?", "pages": [5] },
+    { "question": "How does mitosis help in repairing the body?", "pages": [6] },
+    { "question": "Which type of cell division halves the chromosome number?", "pages": [6, 10] },
+    { "question": "Synapsis kis stage mein hota hai?", "pages": [7] },
+    { "question": "What are chiasmata?", "pages": [7] },
+    { "question": "What happens during diakinesis?", "pages": [7] },
+    { "question": "What separates during anaphase I?", "pages": [8, 10] },
+    { "question": "What is the short stage between the two meiotic divisions called?", "pages": [8] },
+    { "question": "How many cells are formed at the end of meiosis, and are they haploid?", "pages": [6, 9, 10] },
+    { "question": "How does meiosis help evolution?", "pages": [9] }
+  ],
+  "unanswerable": [
+    "What is the role of cyclin-dependent kinases?",
+    "Who discovered mitosis?",
+    "How does binary fission happen in bacteria?",
+    "What is apoptosis?",
+    "What is the capital of France?"
+  ]
+}

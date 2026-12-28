@@ -2,7 +2,7 @@ import { searchChunks } from './search.js';
 import { getClient, toHttpError } from './gemini.js';
 
 const MODEL = 'gemini-3.5-flash-lite';
-const NOT_FOUND = 'I could not find the answer in this document.';
+export const NOT_FOUND = 'I could not find the answer in this document.';
 
 const SYSTEM_INSTRUCTION = `You answer questions about one uploaded PDF.
 Rules:
