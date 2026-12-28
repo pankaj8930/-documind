@@ -5,6 +5,12 @@ import { connectDb } from './config/db.js';
 
 const PORT = process.env.PORT || 5000;
 
+// Fail at startup, not at the first login.
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is missing. Add it to server/.env');
+  process.exit(1);
+}
+
 // Connect first: there is no point accepting uploads that cannot be saved.
 try {
   await connectDb();

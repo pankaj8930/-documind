@@ -1,17 +1,23 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import healthRouter from './routes/health.js';
 import documentsRouter from './routes/documents.js';
 import searchRouter from './routes/search.js';
 import askRouter from './routes/ask.js';
+import authRouter from './routes/auth.js';
+import requireAuth from './middleware/requireAuth.js';
 
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.use('/api/health', healthRouter);
-app.use('/api/documents', documentsRouter);
-app.use('/api/search', searchRouter);
-app.use('/api/ask', askRouter);
+app.use('/api/auth', authRouter);
+// requireAuth runs first, so an upload from a stranger is never even read.
+app.use('/api/documents', requireAuth, documentsRouter);
+app.use('/api/search', requireAuth, searchRouter);
+app.use('/api/ask', requireAuth, askRouter);
 
 // Express runs handlers in order, so a request only reaches this one
 // if no route above matched it.

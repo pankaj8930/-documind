@@ -16,14 +16,13 @@ router.post('/', uploadPdf, async (req, res) => {
 
   const pages = await extractPages(req.file.buffer);
 
-  const result = await ingestDocument(req.file.originalname, pages);
+  const result = await ingestDocument(req.userId, req.file.originalname, pages);
   res.status(201).json(result);
 });
 
-// The list for the UI, newest first. Until login is added (Phase 7),
-// everyone sees every document.
+// The list for the UI: only this user's documents, newest first.
 router.get('/', async (req, res) => {
-  const docs = await Document.find().sort({ createdAt: -1 });
+  const docs = await Document.find({ ownerId: req.userId }).sort({ createdAt: -1 });
   res.json({
     documents: docs.map(({ _id, fileName, pageCount }) => ({ documentId: _id, fileName, pageCount })),
   });

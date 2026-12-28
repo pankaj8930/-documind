@@ -18,8 +18,9 @@ export default async function validateQuestion(req, res, next) {
   if (question.length > MAX_QUESTION_LENGTH) {
     throw httpError(400, `Question is longer than ${MAX_QUESTION_LENGTH} characters`);
   }
-  // Checked before embedding, so a wrong id costs no AI call.
-  if (!(await Document.exists({ _id: documentId }))) {
+  // Checked before embedding, so a wrong id costs no AI call. Someone else's
+  // document also gives 404, which does not reveal that it exists.
+  if (!(await Document.exists({ _id: documentId, ownerId: req.userId }))) {
     throw httpError(404, 'Document not found');
   }
 
