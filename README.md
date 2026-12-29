@@ -3,6 +3,8 @@
 Upload a PDF, ask questions about it, and get answers with page references.
 If the answer is not in the PDF, the app says so.
 
+**Live demo:** https://documind-tzu6.onrender.com/ (free hosting, so the first load can take about a minute)
+
 ## Features
 - Email and password login; each user sees only their own documents
 - PDF upload (up to 10 MB and 300 pages) and delete
