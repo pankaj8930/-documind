@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { askQuestion, getDocuments, uploadDocument } from '../api.js';
+import { askQuestion, deleteDocument, getDocuments, uploadDocument } from '../api.js';
 import UploadBox from './UploadBox.jsx';
 import DocumentList from './DocumentList.jsx';
 import ChatWindow from './ChatWindow.jsx';
@@ -27,6 +27,18 @@ export default function Workspace({ user, onLogout }) {
     setDocuments((current) => [doc, ...current.filter((d) => d.documentId !== doc.documentId)]);
     setSelectedId(doc.documentId);
     setListError('');
+  }
+
+  async function handleDelete({ documentId, fileName }) {
+    if (!window.confirm(`Delete "${fileName}"? This cannot be undone.`)) return;
+    setListError('');
+    try {
+      await deleteDocument(documentId);
+      setDocuments((current) => current.filter((d) => d.documentId !== documentId));
+      setSelectedId((current) => (current === documentId ? null : current));
+    } catch (err) {
+      setListError(err.message);
+    }
   }
 
   // The id is passed in, so a late answer lands in the right chat even if
@@ -60,7 +72,12 @@ export default function Workspace({ user, onLogout }) {
         <h1 className="text-xl font-bold">DocuMind</h1>
         <UploadBox onUpload={handleUpload} />
         {listError && <p className="text-sm text-red-600">{listError}</p>}
-        <DocumentList documents={documents} selectedId={selectedId} onSelect={setSelectedId} />
+        <DocumentList
+          documents={documents}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          onDelete={handleDelete}
+        />
         <div className="mt-auto text-sm">
           <p className="truncate text-slate-500">{user.email}</p>
           <button type="button" onClick={onLogout} className="text-indigo-700 hover:underline">

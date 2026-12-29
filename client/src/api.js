@@ -31,6 +31,9 @@ export const logout = () => request('/api/auth/logout', { method: 'POST' });
 
 export const getDocuments = () => request('/api/documents');
 
+export const deleteDocument = (documentId) =>
+  request(`/api/documents/${documentId}`, { method: 'DELETE' });
+
 export function uploadDocument(file) {
   const form = new FormData();
   form.append('file', file);
